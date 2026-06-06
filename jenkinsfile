@@ -1,0 +1,33 @@
+pipeline
+   agent any
+
+     tools{
+        maven 'Maven'
+        jdk'JDK17'
+        }
+
+     stages{
+
+       stage('Checkout'){
+        steps{
+           git branch: 'main',
+           url: https://github.com/Manideep-dev-aws/java-app.git
+         }
+       }
+       stage('build') {
+        steps{
+           sh 'mvn clean package'
+          }
+        }
+       stage('test') {
+        steps {
+             sh 'mvn test'
+           }
+          }
+        stage('Archive') {
+          steps {
+              archieveArtifacts artifacts: 'target/*.jar'
+         }
+        } 
+       }
+      }
